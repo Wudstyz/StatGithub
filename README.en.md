@@ -44,12 +44,12 @@ All screenshots show the demo mode (fictitious data).
 
 ## Installation
 
-1. Download `StatGithub-1.0.dmg` from the [Releases](../../releases) page, open it and drag **StatGithub** into *Applications*.
+1. Download `StatGithub-1.0.1.dmg` from the [Releases](../../releases) page, open it and drag **StatGithub** into *Applications*.
 2. **First launch**: the app is not notarized by Apple (no paid developer account). **Right-click → Open** the app, then confirm. Alternatively, in Terminal:
    ```bash
    xattr -dr com.apple.quarantine /Applications/StatGithub.app
    ```
-3. Optional check: compare the `.dmg` SHA-256 (`shasum -a 256 StatGithub-1.0.dmg`) with the one in the release notes.
+3. Optional check: compare the `.dmg` SHA-256 (`shasum -a 256 StatGithub-1.0.1.dmg`) with the one in the release notes.
 
 Requirements: **Apple Silicon** Mac (M1 or later), **macOS 14 (Sonoma) or later**. Nothing else to install.
 
@@ -80,7 +80,7 @@ Requires Xcode (Swift 5.9 or later) on an Apple Silicon Mac.
 
 ```bash
 ./build_app.sh   # builds build/StatGithub.app (ad hoc signature)
-./make_dmg.sh    # creates dist/StatGithub-1.0.dmg and its SHA-256
+./make_dmg.sh    # creates dist/StatGithub-1.0.1.dmg and its SHA-256
 ```
 
 ## Code layout
@@ -91,6 +91,7 @@ Sources/StatGithub/
   ContentView.swift    sidebar, toolbar, sign-in screen
   DetailViews.swift    overview and repository detail
   Components.swift     cards, charts, rankings
+  HistoryFile.swift    reads and writes the history file
   Store.swift          state, refresh, history, aggregates, CSV export
   GitHubClient.swift   GitHub API calls
   Models.swift         data models

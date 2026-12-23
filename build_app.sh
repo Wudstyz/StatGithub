@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/StatGithub.app"
-VERSION="${VERSION:-1.0}"
+VERSION="${VERSION:-1.0.1}"
 MIN_MACOS="14.0"   # @Observable et les sélections de graphiques exigent macOS 14
 
 echo "▶︎ Compilation (arm64, release)…"
@@ -22,7 +22,7 @@ fi
 echo "▶︎ Assemblage de l'app…"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/arm64-apple-macosx/release/StatGithub "$APP/Contents/MacOS/StatGithub"
+cp "$(swift build -c release --arch arm64 --show-bin-path)/StatGithub" "$APP/Contents/MacOS/StatGithub"
 cp Resources/icon.icns "$APP/Contents/Resources/icon.icns"
 
 cat > "$APP/Contents/Info.plist" <<PLIST

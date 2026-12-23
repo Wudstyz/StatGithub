@@ -44,12 +44,12 @@ Toutes les captures montrent le mode démo (données fictives).
 
 ## Installation
 
-1. Téléchargez `StatGithub-1.0.dmg` depuis la page [Releases](../../releases), ouvrez-le et glissez **StatGithub** dans *Applications*.
+1. Téléchargez `StatGithub-1.0.1.dmg` depuis la page [Releases](../../releases), ouvrez-le et glissez **StatGithub** dans *Applications*.
 2. **Première ouverture** : l'app n'est pas notarisée par Apple (pas de compte développeur payant). Faites **clic droit → Ouvrir** sur l'app, puis confirmez. Autre méthode, dans Terminal :
    ```bash
    xattr -dr com.apple.quarantine /Applications/StatGithub.app
    ```
-3. Vérification facultative : comparez la somme SHA-256 du `.dmg` avec celle indiquée dans la release (`shasum -a 256 StatGithub-1.0.dmg`).
+3. Vérification facultative : comparez la somme SHA-256 du `.dmg` avec celle indiquée dans la release (`shasum -a 256 StatGithub-1.0.1.dmg`).
 
 Prérequis : Mac **Apple Silicon** (M1 ou plus récent), **macOS 14 (Sonoma) ou plus récent**. Rien d'autre à installer.
 
@@ -80,7 +80,7 @@ Nécessite Xcode (Swift 5.9 ou plus récent) sur un Mac Apple Silicon.
 
 ```bash
 ./build_app.sh   # compile et crée build/StatGithub.app (signature ad hoc)
-./make_dmg.sh    # crée dist/StatGithub-1.0.dmg et sa somme SHA-256
+./make_dmg.sh    # crée dist/StatGithub-1.0.1.dmg et sa somme SHA-256
 ```
 
 ## Organisation du code
@@ -91,6 +91,7 @@ Sources/StatGithub/
   ContentView.swift    barre latérale, barre d'outils, écran de connexion
   DetailViews.swift    vue d'ensemble et détail d'un dépôt
   Components.swift     cartes, graphiques, classements
+  HistoryFile.swift    lecture et écriture du fichier d'historique
   Store.swift          état, actualisation, historique, agrégats, export CSV
   GitHubClient.swift   appels à l'API GitHub
   Models.swift         modèles de données

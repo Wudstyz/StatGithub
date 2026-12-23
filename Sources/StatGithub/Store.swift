@@ -28,17 +28,13 @@ final class Store {
     // MARK: Persistance
 
     private func loadFromDisk() {
-        guard let d = try? Data(contentsOf: fileURL),
-              let decoded = try? JSONDecoder().decode(AppData.self, from: d) else { return }
+        guard let decoded = HistoryFile.readOrSetAside(fileURL) else { return }
         data = decoded
     }
 
     private func save() {
         guard !isDemo else { return }
-        let enc = JSONEncoder()
-        enc.dateEncodingStrategy = .iso8601
-        guard let d = try? enc.encode(data) else { return }
-        try? d.write(to: fileURL, options: .atomic)
+        try? HistoryFile.write(data, to: fileURL)
     }
 
     // MARK: Connexion
@@ -67,8 +63,7 @@ final class Store {
     }
 
     private func loadFromDiskIfSameUser() {
-        guard data.repos.isEmpty, let d = try? Data(contentsOf: fileURL),
-              let decoded = try? JSONDecoder().decode(AppData.self, from: d),
+        guard data.repos.isEmpty, let decoded = HistoryFile.read(fileURL),
               decoded.login == data.login else { return }
         data = decoded
     }

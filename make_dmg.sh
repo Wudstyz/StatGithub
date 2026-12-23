@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="${VERSION:-1.0}"
+VERSION="${VERSION:-1.0.1}"
 APP="build/StatGithub.app"
 [ -d "$APP" ] || ./build_app.sh
 
